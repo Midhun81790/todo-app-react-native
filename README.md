@@ -1,83 +1,110 @@
-# Authentication and TODO - React Native App
+# ? Auth Todo App — Extended TypeScript Edition
 
-### Simple app with authentication and TODO on Firebase
+A **React Native + TypeScript** To-Do application with **Firebase Authentication** and **Realtime Database**, extended with full task management, sorting, filtering, priority UI, and a modern design.
 
-[Auth TODO App - APK DOWNLOAD](https://drive.google.com/file/d/19EyYvxxHk0WM6C6VQvvENPSPpCI1v6FU/view?usp=sharing)
+---
 
-## Main features:
-- Login screen that authenticate with Facebook and Email method by Firebase
-- Sign Up screen that create account with Facebook and Email method  by Firebase
-- Use Firebase Realtime database and Firebase Authentication
-- A todo **crud** that should **synchronize** with [firebase realtime database]
+## ?? Features
 
+| Feature | Notes |
+|---|---|
+| ?? User Registration | Email & password via Firebase Auth |
+| ?? Login / Logout | Auto-redirect if session exists |
+| ? Add Task | Title, description, deadline, priority |
+| ?? Edit Task | Full inline editing |
+| ? Mark Completed | Checkbox toggle with real-time sync |
+| ??? Delete Task | Confirmation alert + Firebase delete |
+| ?? Deadline Picker | Native DateTimePicker |
+| ?? Priority | High ?? / Medium ?? / Low ?? with colour badges |
+| ?? Sorting | Priority ? Deadline ? Created time |
+| ?? Filtering | All / Pending / Completed |
+| ? Real-time Sync | Firebase onValue listener |
+| ?? Modern UI | Gradient backgrounds, rounded cards, shadows |
+| ?? Overdue indicator | Highlighted tasks past their deadline |
 
-## The Project 
+---
 
-- Use [ES6](http://es6-features.org/#Constants)
-- Use [React ](https://reactjs.org/)
-- Use [React Native ](https://facebook.github.io/react-native/)
-- Use [Redux](https://redux.js.org/)
-
-
-#### Third-party Libraries
-- [redux-thunk](https://github.com/reduxjs/redux-thunk) : A middleware for Redux
-- [react-native-localization](https://developer.android.com/topic/libraries/support-library/index.html): Library to internalization strings.
-- [react-navigation](https://reactnavigation.org/) : To routing and navigation 
-- [react native elements](https://react-native-training.github.io/react-native-elements/) : To use native UI components
-- [axios](https://github.com/axios/axios) : To make XMLHttpRequests, Intercept request and response, Automatic transforms for JSON data, Supports the Promise API
-- [momentjs](https://momentjs.com/) : To parse, validate, manipulate, and display dates and times in JavaScript.
-
-### Tools and Run
-
-This project was built using Visual Studio Code. To edit this project, is recomended to use the *Open folder* from Visual Studio Code.
-
-To run project, you requires :
-- NodeJS
-- Yarn or NPM
-- Java 8
-
-
-In the project directory, to install dependencies you can run:
-
-- ### `yarn`
-
-After you can start the development server :
-
-- ### `yarn start`
-
-And with android device connected in another terminal session, run project with the command : 
-- ### `yarn android`
-
-
-#### Build Enviroments
-In the app two environments were developed to run the application, API and MOCK. The MOCK environment performs requests and receives responses with false but functional data for the project. The API environment performs requests and receives responses through the firebase by performing HTTP requests to the server, bringing real and dynamic data simulating a real use of the project.
-
-To set app enviroment you should change the file : (./src/services/ServiceDataSource.js)
+## ?? Project Structure
 
 ```
-  constructor(mockDatasource, apiDataSource) {
-    this.BUILD_TYPE = BUILD_TYPES.API // on BUILD_TYPES you can use MOCK or API enviroment .
-    this.mockDatasource = mockDatasource
-    this.apiDataSource = apiDataSource
+src/
++-- types/         TypeScript interfaces (Task, User, nav params)
++-- services/
+¦   +-- firebase.ts       Firebase app initialisation
+¦   +-- authService.ts    register / login / logout
+¦   +-- taskService.ts    CRUD + real-time subscription
++-- contexts/
+¦   +-- AuthContext.tsx   Auth state + hooks
+¦   +-- TaskContext.tsx   Task state + hooks (useReducer)
++-- navigation/
+¦   +-- AppNavigator.tsx  Root / Auth / App stack navigator
++-- screens/
+¦   +-- LoginScreen.tsx
+¦   +-- RegisterScreen.tsx
+¦   +-- TaskListScreen.tsx
+¦   +-- AddTaskScreen.tsx
+¦   +-- EditTaskScreen.tsx
++-- components/
+¦   +-- TaskCard.tsx      Priority-coloured card with actions
+¦   +-- FilterBar.tsx     All / Pending / Completed tabs
+¦   +-- PriorityBadge.tsx Colour-coded priority pill
++-- utils/
+    +-- sorting.ts        Sort by priority ? deadline ? created
+    +-- colors.ts         Centralised colour tokens
+```
+
+---
+
+## ?? Firebase Setup
+
+1. Go to https://console.firebase.google.com
+2. Create a project and add an Android app (package: com.authtodoapp)
+3. Enable Authentication ? Email/Password
+4. Enable Realtime Database ? Start in test mode
+5. Paste your config into src/services/firebase.ts
+
+### Database Rules
+
+```json
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read":  "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
   }
+}
 ```
 
-PS: To run project on API build type you need define .env variables to firebase credentials .
+---
 
+## ??? Installation
 
-## Screens
+```bash
+npm install --legacy-peer-deps
+cd ios && pod install && cd .. # iOS only
+npm run android
+```
 
+---
 
- Doing Email Sign In       |  Doing Facebook Sign In          | Sign Up with Email                   
-:-------------------------:|:-------------------------:|:-------------------------:|
-<img src="screenshots/signin.jpeg" width="180" height="320">  |    <img src="screenshots/facebook.jpeg" width="180" height="320">  |    <img src="screenshots/signup.jpeg" width="180" height="320"> 
+## Assignment Checklist
 
-
-
- Listing Todo's             |  Adding Todo             | Removing Todo        | Editing Todo   | Completing Todo                
-:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|:-------------------------:|
-<img src="screenshots/mainlist.jpeg" width="180" height="320">  |    |    |    |    
-
-
-
-Â© Denis Vieira Rufino
+- User Registration ?
+- Login / Auto-redirect ?
+- Add Task (title, desc, deadline, priority) ?
+- Mark Completed ?
+- Delete Task ?
+- Edit Task ?
+- Date & Deadline ?
+- Priority colour coding ?
+- Sorting ?
+- Filtering ?
+- TypeScript ?
+- Firebase Auth + Realtime DB ?
+- Modern UI ?
+- Per-user data isolation ?
+- Real-time sync ?
+- State management (Context + useReducer) ?
